@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MYPC, sigma.exe et le kit HARDTEKK</title>
+<meta name="description" content="Deux beats faits sur FL Studio et un kit HARDTEKK de 450 sons à télécharger.">
+<meta property="og:title" content="MYPC, sigma.exe et le kit HARDTEKK">
+<meta property="og:description" content="Deux beats faits sur FL Studio et un kit HARDTEKK de 450 sons à télécharger.">
+<meta property="og:url" content="https://castelog836-art.github.io/">
+<meta name="theme-color" content="#b7c3ee">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="intro">
+    <h1 id="title"><span>MYPC</span></h1>
+    <p id="about">Un beat à 140 BPM, fait sur FL Studio. Allume le PC pour l'écouter.</p>
+    <button id="power" class="big" type="button">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10.5 9a10 10 0 1 0 11 0M16 4v12"/></svg>
+      <span>Allumer</span>
+    </button>
+    <p id="error" role="alert" hidden>Le son n'a pas pu se lancer. Recharge la page et réessaie.</p>
+  </section>
+
+  <div class="tower" id="tower"><svg id="pc" viewBox="0 0 560 640" role="img" aria-label="L'intérieur d'un PC dont les ventilateurs et les lumières suivent le son"></svg></div>
+
+  <section class="deck" aria-label="Lecteur">
+    <div class="tracks" id="tracks"></div>
+    <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position dans le morceau" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0"><canvas id="wave"></canvas></div>
+    <div class="row">
+      <span id="time">0:00 / 0:27</span>
+      <label><input type="checkbox" id="loop" checked> En boucle</label>
+      <label class="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.9"></label>
+    </div>
+  </section>
+</main>
+
+<section class="kit" id="kit">
+  <div class="kit-text">
+    <h2>Kit HARDTEKK</h2>
+    <p>450 sons WAV et 18 fichiers MIDI pour faire du hardtekk à 180 BPM, avec deux thèmes FL Studio. Tous les sons sont synthétisés de zéro : tu peux les utiliser librement dans tes morceaux.</p>
+    <button id="get" class="big" type="button"><span>Télécharger le kit (142 Mo)</span></button>
+    <div id="bar-dl" class="dl" hidden><i></i></div>
+    <p id="dl-msg" role="status"></p>
+    <p class="how">Dézippe tout, ajoute le dossier HARDTEKK_KIT dans FL Studio (Options, File settings, Browser extra search folders), puis mets ton projet à 180 BPM.</p>
+  </div>
+  <div>
+    <p class="try">Appuie sur un pad pour écouter un extrait. Appuie encore pour changer de son.</p>
+    <div class="pads" id="pads"></div>
+  </div>
+</section>
+<audio id="audio" preload="auto" loop></audio>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
