@@ -1,37 +1,37 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MYPC, sigma.exe et le kit HARDTEKK</title>
-<meta name="description" content="Deux beats faits sur FL Studio et un kit HARDTEKK de 450 sons à télécharger.">
-<meta property="og:title" content="MYPC, sigma.exe et le kit HARDTEKK">
-<meta property="og:description" content="Deux beats faits sur FL Studio et un kit HARDTEKK de 450 sons à télécharger.">
+<title>MYPC, sigma.exe and the HARDTEKK kit</title>
+<meta name="description" content="Two beats made in FL Studio and a HARDTEKK kit with 450 sounds to download.">
+<meta property="og:title" content="MYPC, sigma.exe and the HARDTEKK kit">
+<meta property="og:description" content="Two beats made in FL Studio and a HARDTEKK kit with 450 sounds to download.">
 <meta property="og:url" content="https://castelog836-art.github.io/">
 <meta name="theme-color" content="#b7c3ee">
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main>
   <section class="intro">
     <h1 id="title"><span>MYPC</span></h1>
-    <p id="about">Un beat à 140 BPM, fait sur FL Studio. Allume le PC pour l'écouter.</p>
+    <p id="about">A 140 BPM beat made in FL Studio. Turn on the PC to hear it.</p>
     <button id="power" class="big" type="button">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10.5 9a10 10 0 1 0 11 0M16 4v12"/></svg>
-      <span>Allumer</span>
+      <span>Turn on</span>
     </button>
-    <p id="error" role="alert" hidden>Le son n'a pas pu se lancer. Recharge la page et réessaie.</p>
+    <p id="error" role="alert" hidden>The sound couldn't start. Reload the page and try again.</p>
   </section>
 
-  <div class="tower" id="tower"><svg id="pc" viewBox="0 0 560 640" role="img" aria-label="L'intérieur d'un PC dont les ventilateurs et les lumières suivent le son"></svg></div>
+  <div class="tower" id="tower"><svg id="pc" viewBox="0 0 560 640" role="img" aria-label="The inside of a PC whose fans and lights follow the music"></svg></div>
 
-  <section class="deck" aria-label="Lecteur">
+  <section class="deck" aria-label="Player">
     <div class="tracks" id="tracks"></div>
-    <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position dans le morceau" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0"><canvas id="wave"></canvas></div>
+    <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position in the track" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0"><canvas id="wave"></canvas></div>
     <div class="row">
       <span id="time">0:00 / 0:27</span>
-      <label><input type="checkbox" id="loop" checked> En boucle</label>
+      <label><input type="checkbox" id="loop" checked> Loop</label>
       <label class="vol">Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.9"></label>
     </div>
   </section>
@@ -39,20 +39,20 @@
 
 <section class="kit" id="kit">
   <div class="kit-text">
-    <h2>Kit HARDTEKK</h2>
-    <p>450 sons WAV et 18 fichiers MIDI pour faire du hardtekk à 180 BPM, avec deux thèmes FL Studio. Tous les sons sont synthétisés de zéro : tu peux les utiliser librement dans tes morceaux.</p>
-    <button id="get" class="big" type="button"><span>Télécharger le kit (142 Mo)</span></button>
+    <h2>HARDTEKK kit</h2>
+    <p>450 WAV sounds and 18 MIDI files for making hardtekk at 180 BPM, plus two FL Studio themes. Every sound is synthesized from scratch, so you can use them freely in your tracks.</p>
+    <button id="get" class="big" type="button"><span>Download the kit (142 MB)</span></button>
     <div id="bar-dl" class="dl" hidden><i></i></div>
     <p id="dl-msg" role="status"></p>
-    <p class="how">Dézippe tout, ajoute le dossier HARDTEKK_KIT dans FL Studio (Options, File settings, Browser extra search folders), puis mets ton projet à 180 BPM.</p>
+    <p class="how">Unzip everything, add the HARDTEKK_KIT folder in FL Studio (Options, File settings, Browser extra search folders), then set your project to 180 BPM.</p>
   </div>
   <div>
-    <p class="try">Appuie sur un pad pour écouter un extrait. Appuie encore pour changer de son.</p>
+    <p class="try">Press a pad to hear a sample. Press it again for a different sound.</p>
     <div class="pads" id="pads"></div>
   </div>
 </section>
 <audio id="audio" preload="auto" loop></audio>
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

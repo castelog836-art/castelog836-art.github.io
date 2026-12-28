@@ -1,8 +1,8 @@
 # castelog836-art.github.io
 
-Mes beats (MYPC et sigma.exe) et mon kit HARDTEKK : https://castelog836-art.github.io
+My beats (MYPC and sigma.exe) and my HARDTEKK kit: https://castelog836-art.github.io
 
-- `beats/` : les morceaux en MP3
-- `sons/` : les extraits du kit joués par les pads
-- `kit/` : le kit complet (zip coupé en 3 parties, le bouton du site les recolle)
-- Police : Tektur (licence dans `tektur-LICENSE.txt`)
+- `beats/`: the tracks as MP3
+- `sounds/`: the kit samples played by the pads
+- `kit/`: the full kit (a zip split into 3 parts, joined by the button on the site)
+- Font: Tektur (license in `tektur-LICENSE.txt`)

@@ -1,10 +1,10 @@
 (() => {
 const $ = id => document.getElementById(id), audio = $('audio'), root = document.documentElement;
 const TRACKS = [
-  { id: 'mypc', name: 'MYPC', bpm: 140, about: "Un beat à 140 BPM, fait sur FL Studio. Allume le PC pour l'écouter.", c: ['#ffb52e', '#ff3f7f', '#c47a00', '#161d5c'] },
-  { id: 'sigma', name: 'sigma.exe', bpm: 164, about: "Un beat à 164 BPM, fait sur FL Studio. Allume le PC pour l'écouter.", c: ['#4fdcff', '#c04bff', '#1490b5', '#2a1257'] },
-  { id: 'demo1', name: 'Démo 1', bpm: 180, about: 'Première démo du kit HARDTEKK, à 180 BPM. Le kit est à télécharger plus bas.', c: ['#c6ff00', '#ff5a1f', '#7fa600', '#0e3550'] },
-  { id: 'demo2', name: 'Démo 2', bpm: 180, about: 'Deuxième démo du kit HARDTEKK, à 180 BPM. Le kit est à télécharger plus bas.', c: ['#c6ff00', '#ff5a1f', '#7fa600', '#0e3550'] },
+  { id: 'mypc', name: 'MYPC', bpm: 140, about: "A 140 BPM beat made in FL Studio. Turn on the PC to hear it.", c: ['#ffb52e', '#ff3f7f', '#c47a00', '#161d5c'] },
+  { id: 'sigma', name: 'sigma.exe', bpm: 164, about: "A 164 BPM beat made in FL Studio. Turn on the PC to hear it.", c: ['#4fdcff', '#c04bff', '#1490b5', '#2a1257'] },
+  { id: 'demo1', name: 'Demo 1', bpm: 180, about: 'The first HARDTEKK kit demo, at 180 BPM. Download the kit below.', c: ['#c6ff00', '#ff5a1f', '#7fa600', '#0e3550'] },
+  { id: 'demo2', name: 'Demo 2', bpm: 180, about: 'The second HARDTEKK kit demo, at 180 BPM. Download the kit below.', c: ['#c6ff00', '#ff5a1f', '#7fa600', '#0e3550'] },
 ];
 const FPS = 30, WIDE = 29;
 let T, B, raw, C1, C2, bars;
@@ -39,7 +39,7 @@ $('pc').innerHTML = `
   <circle cx="180" cy="162" r="72" fill="#0b1040"/><circle cx="180" cy="162" r="61" fill="none" stroke="${OFF}" stroke-width="7"/>
   <circle id="prog" cx="180" cy="162" r="61" fill="none" stroke="${COPPER}" stroke-width="7" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 180 162)"/>
   <text id="bar" x="180" y="174" text-anchor="middle" font-family="Tektur,sans-serif" font-weight="800" font-size="46" fill="${OFF}">0</text>
-  <text id="sub" x="180" y="196" text-anchor="middle" font-family="Tektur,sans-serif" font-weight="500" font-size="15" fill="${OFF}">mesure</text>
+  <text id="sub" x="180" y="196" text-anchor="middle" font-family="Tektur,sans-serif" font-weight="500" font-size="15" fill="${OFF}">bar</text>
   ${ram}
   <path d="M396 372C420 372 404 430 424 446" fill="none" stroke="${COPPER}" stroke-width="9"/>
   <rect x="50" y="288" width="352" height="104" rx="8" fill="#f4f6fd"/><rect x="50" y="380" width="352" height="12" rx="5" fill="#cdd5f2"/>
@@ -84,7 +84,7 @@ function frame(now) {
   paint(el.bar, 'fill', on ? '#f4f6fd' : '#6d7dd6'); paint(el.sub, 'fill', on ? '#b7c3ee' : '#6d7dd6');
   paint(el.prog, 'stroke-dasharray', `${(t / B.dur * 100).toFixed(1)} 100`);
   const sec = Math.floor(t), txt = `${mmss(sec)} / ${mmss(B.dur)}`;
-  if ($('time').textContent !== txt) { $('time').textContent = txt; $('seek').setAttribute('aria-valuenow', sec); $('seek').setAttribute('aria-valuetext', `${sec} secondes`); }
+  if ($('time').textContent !== txt) { $('time').textContent = txt; $('seek').setAttribute('aria-valuenow', sec); $('seek').setAttribute('aria-valuetext', `${sec} seconds`); }
   draw();
   running = alive; if (alive) requestAnimationFrame(frame);
 }
@@ -93,7 +93,7 @@ const wake = () => { if (!running) { running = true; prev = performance.now(); r
 
 // ---------- controls ----------
 function toggle() { if (audio.paused) audio.play().then(() => $('error').hidden = true, () => $('error').hidden = false); else audio.pause(); }
-function sync() { const on = !audio.paused; root.classList.toggle('on', on); $('power').lastElementChild.textContent = on ? 'Éteindre' : 'Allumer'; wake(); }
+function sync() { const on = !audio.paused; root.classList.toggle('on', on); $('power').lastElementChild.textContent = on ? 'Turn off' : 'Turn on'; wake(); }
 const go = t => { audio.currentTime = Math.max(0, Math.min(B.dur - .05, t)); wake(); };
 for (const e of ['play', 'pause', 'ended']) audio.addEventListener(e, sync);
 audio.addEventListener('seeked', wake);
@@ -122,27 +122,27 @@ TRACKS.forEach((t, i) => { const b = document.createElement('button'); b.type = 
   b.onclick = () => { if (T !== t) load(i); if (audio.paused) toggle(); }; $('tracks').append(b); });
 
 // ---------- kit pads ----------
-const PADS = [['01', 'Kicks', 59], ['02', 'Kicks accordés', 36], ['03', 'Basses', 30], ['04', 'Snares et claps', 40], ['05', 'Hats et cymbales', 42], ['06', 'Synths', 60], ['07', 'Percus', 42], ['08', 'FX', 55], ['09', 'Voix robot', 24], ['10', 'Boucles', 54], ['12', 'Ambiances', 8]];
+const PADS = [['01', 'Kicks', 59], ['02', 'Tuned kicks', 36], ['03', 'Basses', 30], ['04', 'Snares and claps', 40], ['05', 'Hats and cymbals', 42], ['06', 'Synths', 60], ['07', 'Percs', 42], ['08', 'FX', 55], ['09', 'Robot voices', 24], ['10', 'Loops', 54], ['12', 'Ambience', 8]];
 let playing = null;
-for (const [id, name, n] of PADS) { const b = document.createElement('button'); let k = 0; b.type = 'button'; b.innerHTML = `<span>${name}</span><small>${n} sons</small>`;
+for (const [id, name, n] of PADS) { const b = document.createElement('button'); let k = 0; b.type = 'button'; b.innerHTML = `<span>${name}</span><small>${n} sounds</small>`;
   b.onclick = () => { if (playing) { playing.a.pause(); playing.b.classList.remove('hit'); }
-    const a = new Audio(`sons/${id}-${k++ % 4}.mp3`), me = playing = { a, b }; b.classList.add('hit');
+    const a = new Audio(`sounds/${id}-${k++ % 4}.mp3`), me = playing = { a, b }; b.classList.add('hit');
     const done = () => { if (playing === me) { b.classList.remove('hit'); playing = null; } }; a.onended = a.onerror = done; a.play().catch(done); };
   $('pads').append(b); }
 
 // ---------- kit download: GitHub refuses files over 100 MB, so the zip is stored in 3 parts and joined here ----------
-const PARTS = [0, 1, 2].map(i => `kit/HARDTEKK_KIT.zip.${i}`), SIZE = 141698757;
+const PARTS = [0, 1, 2].map(i => `kit/HARDTEKK_KIT_EN.zip.${i}`), SIZE = 141688286;
 $('get').onclick = async () => {
-  const btn = $('get'), box = $('bar-dl'), fill = box.firstElementChild, msg = $('dl-msg'); btn.disabled = true; box.hidden = false; msg.textContent = 'Téléchargement en cours. Garde la page ouverte.';
+  const btn = $('get'), box = $('bar-dl'), fill = box.firstElementChild, msg = $('dl-msg'); btn.disabled = true; box.hidden = false; msg.textContent = 'Downloading. Keep this page open.';
   try {
     const chunks = []; let got = 0;
     for (const u of PARTS) { const r = await fetch(u); if (!r.ok) throw r.status; const rd = r.body.getReader();
-      for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; fill.style.width = got / SIZE * 100 + '%'; btn.firstElementChild.textContent = `${Math.round(got / 1e6)} Mo sur ${Math.round(SIZE / 1e6)}`; } }
+      for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; fill.style.width = got / SIZE * 100 + '%'; btn.firstElementChild.textContent = `${Math.round(got / 1e6)} of ${Math.round(SIZE / 1e6)} MB`; } }
     if (got !== SIZE) throw 'size';
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: 'application/zip' })); a.download = 'HARDTEKK_KIT.zip'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    msg.textContent = 'Le kit est dans tes téléchargements : HARDTEKK_KIT.zip';
-  } catch (e) { msg.textContent = 'Le téléchargement a été coupé. Vérifie ta connexion et réessaie.'; }
-  btn.disabled = false; box.hidden = true; fill.style.width = 0; btn.firstElementChild.textContent = 'Télécharger le kit (142 Mo)';
+    msg.textContent = 'The kit is in your downloads: HARDTEKK_KIT.zip';
+  } catch (e) { msg.textContent = 'The download was interrupted. Check your connection and try again.'; }
+  btn.disabled = false; box.hidden = true; fill.style.width = 0; btn.firstElementChild.textContent = 'Download the kit (142 MB)';
 };
 load(0);
 addEventListener('resize', () => { size(); fit(); }); size(); wake();
